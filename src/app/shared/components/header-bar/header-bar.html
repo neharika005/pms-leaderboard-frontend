@@ -1,0 +1,45 @@
+
+<header class="bg-white border-b border-slate-200 shadow-sm">
+  <div class="max-w-[1400px] mx-auto px-6 py-4">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-8">
+        <div class="flex items-center gap-2">
+          <svg class="w-6 h-6 text-blue-600" viewBox="0 0 24 24">
+            <path d="M3 12h4l3-8 4 16 3-10h4" stroke="currentColor" fill="none" stroke-width="2" />
+          </svg>
+          <span class="font-semibold text-slate-900">pms</span>
+        </div>
+        <h1 class="text-slate-900">Live Portfolio Leaderboard</h1>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2 text-sm text-slate-600">
+          <span>Last update:</span>
+          <span class="font-mono text-slate-900">{{ timeSinceUpdate() }}</span>
+          <div
+            *ngIf="!isPaused"
+            class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse shadow-lg shadow-emerald-500/50"
+          ></div>
+        </div>
+
+        <button
+          (click)="onTogglePause()"
+          class="flex items-center gap-2 px-3 py-1.5 text-sm border border-slate-300 rounded-lg hover:bg-slate-50 active:bg-slate-100 transition-colors"
+        >
+          <ng-container *ngIf="isPaused; else pauseTpl">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+            Resume live
+          </ng-container>
+          <ng-template #pauseTpl>
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor" />
+            </svg>
+            Pause live
+          </ng-template>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

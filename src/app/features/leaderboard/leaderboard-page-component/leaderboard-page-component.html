@@ -1,0 +1,32 @@
+<app-header-bar
+  [lastUpdate]="lastUpdate"
+  [isPaused]="isPaused"
+  (togglePause)="onTogglePause()"
+></app-header-bar>
+
+<main class="max-w-[1400px] mx-auto px-6 py-6 space-y-4">
+  <app-leaderboard-controls
+    [searchQuery]="searchQuery"
+    [activeFilter]="activeFilter"
+    [timeWindow]="timeWindow"
+    [currentPage]="currentPage"
+    [totalPages]="totalPages"
+    [sortColumn]="sortColumn"
+    [sortDirection]="sortDirection"
+    (searchChange)="onSearchChange($event)"
+    (filterChange)="onFilterChange($event)"
+    (timeWindowChange)="onTimeWindowChange($event)"
+    (prevPage)="onPrevPage()"
+    (nextPage)="onNextPage()"
+    (reset)="onReset()"
+    (sort)="onSort($event)"
+  ></app-leaderboard-controls>
+
+  <app-leaderboard-table
+    [portfolios]="viewPortfolios"
+    [isPaused]="isPaused"
+    [sortColumn]="sortColumn"
+    [sortDirection]="sortDirection"
+    [onSort]="onSort.bind(this)"
+  ></app-leaderboard-table>
+</main>
